@@ -18,5 +18,5 @@ components, an extension of the Flow Systems Ontology (https://w3id.org/fso).
 
 ## Contacts
 
-* Lasse SURNAME (GitHub: hamborg)
+* Lasse Hamborg (GitHub: hamborg)
 * Ali Kücükavci (GitHub: alikucukavci)
