@@ -1,0 +1,932 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fpo: <https://w3id.org/fpo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/fpo> a owl:Ontology ;
+    dcterms:bibliographicCitation "Kücükavci, A., Seidenschnur, M., Pauwels, P., Rasmussen, M. H., & Hviid, C. A. (2024). Efficient management and compliance check of HVAC information in the building design phase using semantic web technologies. Semantic Web, 15(5), 1959-1989. https://doi.org/10.3233/SW-243595" ;
+    dcterms:contributor "Mikki Seidenschnur",
+        "Pieter Pauwels" ;
+    dcterms:creator "Ali Kücükavci",
+        "Christian Anker Hviid",
+        "Mads Holten Rasmussen" ;
+    dcterms:description "The Flow Properties Ontology (FPO) represents capacity- and size-related properties of HVAC components, their interfaces and the flows between them, for use in the building design phase. FPO extends the Flow Systems Ontology (FSO): FSO describes which components a system has and how they are connected, FPO describes how large they are and what they can deliver. Every property is a node of its own (an fpo:Property) that carries a value and a unit, so that properties can be annotated, versioned and checked individually."@en ;
+    dcterms:issued "2021-06-01"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-22"^^xsd:date ;
+    dcterms:title "Flow Properties Ontology"@en ;
+    vann:preferredNamespacePrefix "fpo" ;
+    vann:preferredNamespaceUri "https://w3id.org/fpo#" ;
+    rdfs:seeAlso <https://doi.org/10.3233/SW-243595>,
+        <https://w3id.org/fso> ;
+    owl:priorVersion <https://w3id.org/fpo/0.1.0> ;
+    owl:versionIRI <https://w3id.org/fpo/0.2.0> ;
+    owl:versionInfo "0.2.0" .
+
+dcterms:bibliographicCitation a owl:AnnotationProperty .
+
+dcterms:contributor a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:issued a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+owl:priorVersion a owl:AnnotationProperty .
+
+owl:versionInfo a owl:AnnotationProperty .
+
+fpo:hasAbbreviation a owl:DatatypeProperty ;
+    rdfs:label "abbreviation"@en ;
+    rdfs:comment "A shortened form of a word or phrase."@en ;
+    rdfs:domain fpo:Property ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fpo:hasAirTerminalType a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "air terminal type"@en ;
+    rdfs:comment "Relates an air terminal to the property Air terminal type."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:AirTerminalType ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasAngle a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "angle"@en ;
+    rdfs:comment "Relates an elbow to the property Angle."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Angle ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasCOP a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "COP"@en ;
+    rdfs:comment "Relates a heat pump to the property COP."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:COP ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasCountedEfficiency a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "counted efficiency"@en ;
+    rdfs:comment "Relates a filter to the property Counted efficiency."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:CountedEfficiency ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasCrossSectionalArea a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "cross sectional area"@en ;
+    rdfs:comment "Relates an interface or a component to the property Cross sectional area."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:CrossSectionalArea ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasCurve a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "curve"@en ;
+    rdfs:comment "A curve given as an array of points, serialized as a string."@en ;
+    rdfs:domain fpo:Property ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range xsd:string .
+
+fpo:hasDamperPosition a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "damper position"@en ;
+    rdfs:comment "Relates a damper to the property Damper position."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:DamperPosition ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasDefaultUnit a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "default unit"@en ;
+    rdfs:comment "The default unit in which a property's value is expressed."@en ;
+    rdfs:domain fpo:Property ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fpo:hasDensity a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "density"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Density."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Density ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasDesignAirFlowRate a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "design airflow rate"@en ;
+    rdfs:comment "Relates a fan to the property Design airflow rate."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:DesignAirFlowRate ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasDesignCondition a owl:DatatypeProperty ;
+    rdfs:label "design condition"@en ;
+    rdfs:comment "The condition a property is designed for, e.g. summer or winter."@en ;
+    rdfs:domain fpo:Property ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range xsd:string .
+
+fpo:hasDesignCoolingPower a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "design cooling power"@en ;
+    rdfs:comment "Relates a chilled beam, a chiller, or a heat pump to the property Design cooling power."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:DesignCoolingPower ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasDesignHeatingPower a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "design heating power"@en ;
+    rdfs:comment "Relates a heat pump or a space heater to the property Design heating power."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:DesignHeatingPower ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasDesignRoomTemperature a owl:ObjectProperty ;
+    rdfs:label "design room temperature"@en ;
+    rdfs:comment "Relates a space, an air terminal, a chilled beam, or a space heater to the property Design room temperature."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:DesignRoomTemperature ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasDesignVolume a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "design volume"@en ;
+    rdfs:comment "Relates a storage device to the property Design volume."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:DesignVolume ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasEERCurve a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "EER curve"@en ;
+    rdfs:comment "Relates a chiller to a curve describing the relationship between flow rate on the x-axis and energy efficiency ratio (EER) on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:EERCurve ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasEfficiencyCurve a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "efficiency curve"@en ;
+    rdfs:comment "Relates a pump or fan to a curve describing the relationship between flow rate on the x-axis and total efficiency on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:EfficiencyCurve ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasFlowDirection a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "flow direction"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Flow direction."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:FlowDirection ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasFlowRate a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "flow rate"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Flow rate."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:FlowRate ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasFlowRateCurve a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "flow rate curve"@en ;
+    rdfs:comment "Relates a damper to a curve describing the relationship between damper position on the x-axis and airflow ratio on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:FlowRateCurve ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasFlowType a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "flow type"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Flow type."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:FlowType ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasFractionOfMotorHeatToAirStream a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "fraction of motor heat to air stream"@en ;
+    rdfs:comment "Relates a fan to the property Fraction of motor heat to air stream."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:FractionOfMotorHeatToAirStream ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasHead a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "head"@en ;
+    rdfs:comment "Relates a pump to the property Head."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Head ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasHeatCapacity a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "heat capacity"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Heat capacity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:HeatCapacity ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasHeatLoss a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "heat loss"@en ;
+    rdfs:comment "Relates a component to the property Heat loss."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:HeatLoss ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasInducedAirFlowRate a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "induced airflow rate"@en ;
+    rdfs:comment "Relates a chilled beam to the property Induced airflow rate."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:InducedAirFlowRate ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasInnerDiameter a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "inner diameter"@en ;
+    rdfs:comment "Relates a component or a port to the property Inner diameter."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:InnerDiameter ;
+    rdfs:subPropertyOf fpo:hasProperty ;
+    owl:propertyDisjointWith fpo:hasHeight,
+        fpo:hasWidth .
+
+fpo:hasInsulationThermalConductivity a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "insulation thermal conductivity"@en ;
+    rdfs:comment "Relates a heat exchanger, a storage device, a damper, a pipe, a duct, an elbow, a tee, a reduction, or a cap to the property Insulation thermal conductivity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:InsulationThermalConductivity ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasInsulationThickness a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "insulation thickness"@en ;
+    rdfs:comment "Relates a heat exchanger, a storage device, a damper, a pipe, a duct, an elbow, a tee, a reduction, or a cap to the property Insulation thickness."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:InsulationThickness ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasKv a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Kv"@en ;
+    rdfs:comment "Relates a heat pump or a valve to the property Kv."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Kv ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasKvCondenser a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Kv condenser"@en ;
+    rdfs:comment "Relates a heat pump to the property Kv condenser."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:KvCondenser ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasKvEvaporator a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Kv evaporator"@en ;
+    rdfs:comment "Relates a heat pump to the property Kv evaporator."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:KvEvaporator ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasKvPrimary a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Kv primary"@en ;
+    rdfs:comment "Relates a heat exchanger to the property Kv primary."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:KvPrimary ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasKvSecondary a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Kv secondary"@en ;
+    rdfs:comment "Relates a heat exchanger to the property Kv secondary."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:KvSecondary ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasKvs a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Kvs"@en ;
+    rdfs:comment "Relates a valve to the property Kvs."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Kvs ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasLength a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "length"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Length."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Length ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasMaterialClass a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "material class"@en ;
+    rdfs:comment "Relates a pipe, a duct, an elbow, a tee, a reduction, or a cap to the property Material class."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:MaterialClass ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasMaterialType a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "material type"@en ;
+    rdfs:comment "Relates a pipe, a duct, an elbow, a tee, a reduction, or a cap to the property Material type."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:MaterialType ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasPowerCurve a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "power curve"@en ;
+    rdfs:comment "Relates a pump or fan to a curve describing the relationship between flow rate on the x-axis and power on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:PowerCurve ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasPressureCurve a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "pressure curve"@en ;
+    rdfs:comment "Relates a pump or fan to a curve describing the relationship between flow rate on the x-axis and pressure on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:PressureCurve ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasPressureDrop a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "pressure drop"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Pressure drop."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:PressureDrop ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasRoughness a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "roughness"@en ;
+    rdfs:comment "Relates a pipe or a duct to the property Roughness."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Roughness ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasTemperature a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "temperature"@en ;
+    rdfs:comment "Relates a component, a port, or a flow to the property Temperature."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Temperature ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasThermalConductivity a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "thermal conductivity"@en ;
+    rdfs:comment "Relates a pipe, a duct, an elbow, a tee, a reduction, or a cap to the property Thermal conductivity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:ThermalConductivity ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasUAValue a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "UA value"@en ;
+    rdfs:comment "Relates a heat exchanger to the property UA value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:UAValue ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasUnit a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:comment "The unit in which a property's value is expressed."@en ;
+    rdfs:domain fpo:Property ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fpo:hasValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "value"@en ;
+    rdfs:comment "The value of a property: a number, a text, or a time, depending on the property."@en ;
+    rdfs:domain fpo:Property ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range rdfs:Literal ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+fpo:hasValvePosition a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "valve position"@en ;
+    rdfs:comment "Relates a valve to the property Valve position."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:ValvePosition ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasVelocity a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "velocity"@en ;
+    rdfs:comment "Relates a component, a port, or a flow to the property Velocity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Velocity ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasViscosity a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "viscosity"@en ;
+    rdfs:comment "Relates a component, a port, or a flow to the property Viscosity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Viscosity ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasVolume a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "volume"@en ;
+    rdfs:comment "Relates a storage device to the property Volume."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Volume ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasWallThickness a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "wall thickness"@en ;
+    rdfs:comment "Relates a pipe, a duct, or a fitting to the property Wall thickness."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:WallThickness ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasZeta a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "zeta"@en ;
+    rdfs:comment "Relates a port to the property Zeta."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Zeta ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:AirTerminalType a owl:Class ;
+    rdfs:label "Air terminal type"@en ;
+    rdfs:comment "The type of an air terminal, e.g. inlet (supply) or outlet (exhaust)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Angle a owl:Class ;
+    rdfs:label "Angle"@en ;
+    rdfs:comment "The angle by which an elbow changes the direction of flow, measured between the centre lines of its two connections."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:COP a owl:Class ;
+    rdfs:label "COP"@en ;
+    rdfs:comment "Coefficient of performance: the ratio of the heat delivered by a heat pump to the electrical energy it consumes."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:CountedEfficiency a owl:Class ;
+    rdfs:label "Counted efficiency"@en ;
+    rdfs:comment "The efficiency of a filter, based on the particle count concentration before and after the filter for particles of a given size distribution."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:CrossSectionalArea a owl:Class ;
+    rdfs:label "Cross sectional area"@en ;
+    rdfs:comment "The area of the section of a component or interface perpendicular to the direction of flow."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:DamperPosition a owl:Class ;
+    rdfs:label "Damper position"@en ;
+    rdfs:comment "The position of a damper's blades, expressed as a blade angle or degree of opening."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Density a owl:Class ;
+    rdfs:label "Density"@en ;
+    rdfs:comment "The mass of a fluid per unit volume."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:DesignAirFlowRate a owl:Class ;
+    rdfs:label "Design airflow rate"@en ;
+    rdfs:comment "The minimum airflow rate an HVAC component must deliver at design conditions."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:DesignCoolingPower a owl:Class ;
+    rdfs:label "Design cooling power"@en ;
+    rdfs:comment "The minimum cooling power an HVAC component must deliver at design conditions."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:DesignHeatingPower a owl:Class ;
+    rdfs:label "Design heating power"@en ;
+    rdfs:comment "The minimum heating power an HVAC component must deliver at design conditions."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:DesignRoomTemperature a owl:Class ;
+    rdfs:label "Design room temperature"@en ;
+    rdfs:comment "The room temperature an HVAC component is sized for, e.g. the maximum room temperature in summer or the minimum in winter (see fpo:hasDesignCondition)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:DesignVolume a owl:Class ;
+    rdfs:label "Design volume"@en ;
+    rdfs:comment "The minimum water storage capacity a storage device must provide."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:EERCurve a owl:Class ;
+    rdfs:label "EER curve"@en ;
+    rdfs:comment "A line graph describing the relationship between flow rate on the x-axis and energy efficiency ratio (EER) on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:EfficiencyCurve a owl:Class ;
+    rdfs:label "Efficiency curve"@en ;
+    rdfs:comment "A line graph describing the relationship between flow rate on the x-axis and total efficiency on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:FlowDirection a owl:Class ;
+    rdfs:label "Flow direction"@en ;
+    rdfs:comment "The direction in which a fluid flows, e.g. into or out of a port."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:FlowRate a owl:Class ;
+    rdfs:label "Flow rate"@en ;
+    rdfs:comment "The volume of fluid that passes per unit time."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:FlowRateCurve a owl:Class ;
+    rdfs:label "Flow rate curve"@en ;
+    rdfs:comment "A line graph describing the relationship between damper position on the x-axis and airflow ratio on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:FlowType a owl:Class ;
+    rdfs:label "Flow type"@en ;
+    rdfs:comment "The type of a flow, e.g. the medium carried or the role of the flow in the system."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:FractionOfMotorHeatToAirStream a owl:Class ;
+    rdfs:label "Fraction of motor heat to air stream"@en ;
+    rdfs:comment "The fraction of a fan motor's heat that is released into the air stream."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Head a owl:Class ;
+    rdfs:label "Head"@en ;
+    rdfs:comment "The pressure increase a pump gives the fluid, often expressed as the height of an equivalent fluid column."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:HeatCapacity a owl:Class ;
+    rdfs:label "Heat capacity"@en ;
+    rdfs:comment "The amount of heat required to raise the temperature of a material or fluid by one unit of temperature."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:HeatLoss a owl:Class ;
+    rdfs:label "Heat loss"@en ;
+    rdfs:comment "The heat transferred from the inside of an HVAC component to its surroundings."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Height a owl:Class ;
+    rdfs:label "Height"@en ;
+    rdfs:comment "The distance between the top and the bottom of an HVAC component or interface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:InducedAirFlowRate a owl:Class ;
+    rdfs:label "Induced airflow rate"@en ;
+    rdfs:comment "The flow rate of room air that a chilled beam induces and recirculates with its primary air."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:InnerDiameter a owl:Class ;
+    rdfs:label "Inner diameter"@en ;
+    rdfs:comment "The diameter across the inside edges of a circular HVAC component or interface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:InsulationThermalConductivity a owl:Class ;
+    rdfs:label "Insulation thermal conductivity"@en ;
+    rdfs:comment "The rate at which heat is conducted through a unit area of insulation material."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:InsulationThickness a owl:Class ;
+    rdfs:label "Insulation thickness"@en ;
+    rdfs:comment "The thickness of the insulation layer of a component."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Kv a owl:Class ;
+    rdfs:label "Kv"@en ;
+    rdfs:comment "The flow coefficient of a valve: the water flow rate in m³/h through the valve at a given valve position and a pressure drop of 1 bar."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:KvCondenser a owl:Class ;
+    rdfs:label "Kv condenser"@en ;
+    rdfs:comment "The flow coefficient of the condenser side of a heat pump: the water flow rate in m³/h at a pressure drop of 1 bar."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:KvEvaporator a owl:Class ;
+    rdfs:label "Kv evaporator"@en ;
+    rdfs:comment "The flow coefficient of the evaporator side of a heat pump: the water flow rate in m³/h at a pressure drop of 1 bar."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:KvPrimary a owl:Class ;
+    rdfs:label "Kv primary"@en ;
+    rdfs:comment "The flow coefficient of the primary side of a heat exchanger: the water flow rate in m³/h at a pressure drop of 1 bar."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:KvSecondary a owl:Class ;
+    rdfs:label "Kv secondary"@en ;
+    rdfs:comment "The flow coefficient of the secondary side of a heat exchanger: the water flow rate in m³/h at a pressure drop of 1 bar."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Kvs a owl:Class ;
+    rdfs:label "Kvs"@en ;
+    rdfs:comment "The flow coefficient of a fully open valve: the water flow rate in m³/h at a pressure drop of 1 bar."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Length a owl:Class ;
+    rdfs:label "Length"@en ;
+    rdfs:comment "The distance from end to end of an HVAC component or interface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:MaterialClass a owl:Class ;
+    rdfs:label "Material class"@en ;
+    rdfs:comment "A classification name that specifies the class of material a component is made of."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:MaterialType a owl:Class ;
+    rdfs:label "Material type"@en ;
+    rdfs:comment "The material or materials an HVAC component is made of."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:OuterDiameter a owl:Class ;
+    rdfs:label "Outer diameter"@en ;
+    rdfs:comment "The diameter across the outside edges of a circular HVAC component or interface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:PowerCurve a owl:Class ;
+    rdfs:label "Power curve"@en ;
+    rdfs:comment "A line graph describing the relationship between flow rate on the x-axis and power on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:PressureCurve a owl:Class ;
+    rdfs:label "Pressure curve"@en ;
+    rdfs:comment "A line graph describing the relationship between flow rate on the x-axis and pressure on the y-axis."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:PressureDrop a owl:Class ;
+    rdfs:label "Pressure drop"@en ;
+    rdfs:comment "The loss of pressure of a fluid flowing through an HVAC component or interface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Roughness a owl:Class ;
+    rdfs:label "Roughness"@en ;
+    rdfs:comment "The size of the irregularities of the inner surface of an HVAC component, used to calculate friction losses."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Temperature a owl:Class ;
+    rdfs:label "Temperature"@en ;
+    rdfs:comment "The temperature of a fluid."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:ThermalConductivity a owl:Class ;
+    rdfs:label "Thermal conductivity"@en ;
+    rdfs:comment "The rate at which heat is conducted through a unit area of a material."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:UAValue a owl:Class ;
+    rdfs:label "UA value"@en ;
+    rdfs:comment "The overall heat transfer coefficient of a heat exchanger multiplied by its heat transfer area."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:ValvePosition a owl:Class ;
+    rdfs:label "Valve position"@en ;
+    rdfs:comment "The position of a valve, expressed as a degree of opening."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Velocity a owl:Class ;
+    rdfs:label "Velocity"@en ;
+    rdfs:comment "The speed at which a fluid moves through an HVAC component or interface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Viscosity a owl:Class ;
+    rdfs:label "Viscosity"@en ;
+    rdfs:comment "The measure of a fluid's resistance to a flow."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Volume a owl:Class ;
+    rdfs:label "Volume"@en ;
+    rdfs:comment "The three-dimensional space occupied by a storage device or its content."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:WallThickness a owl:Class ;
+    rdfs:label "Wall thickness"@en ;
+    rdfs:comment "The thickness of the wall of a pipe, duct or fitting."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Width a owl:Class ;
+    rdfs:label "Width"@en ;
+    rdfs:comment "The measurement of the distance from side to side of an HVAC component or interface."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:Zeta a owl:Class ;
+    rdfs:label "Zeta"@en ;
+    rdfs:comment "The local loss coefficient (ζ) of a fitting: its pressure drop relative to the dynamic pressure of the flow."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:subClassOf fpo:Property .
+
+fpo:hasHeight a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "height"@en ;
+    rdfs:comment "Relates a component, port or flow to the property Height."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Height ;
+    rdfs:subPropertyOf fpo:hasProperty ;
+    owl:propertyDisjointWith fpo:hasOuterDiameter .
+
+fpo:hasOuterDiameter a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "outer diameter"@en ;
+    rdfs:comment "Relates a component or a port to the property Outer diameter."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:OuterDiameter ;
+    rdfs:subPropertyOf fpo:hasProperty ;
+    owl:propertyDisjointWith fpo:hasWidth .
+
+fpo:hasWidth a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "width"@en ;
+    rdfs:comment "Relates a component, port, or flow to the property Width."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Width ;
+    rdfs:subPropertyOf fpo:hasProperty .
+
+fpo:hasProperty a owl:ObjectProperty ;
+    rdfs:label "has property"@en ;
+    rdfs:comment "Relates a component, an interface, or a flow to a capacity- or size-related property."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> ;
+    rdfs:range fpo:Property ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+fpo:Property a owl:Class ;
+    rdfs:label "Property"@en ;
+    rdfs:comment "A capacity- or size-related property of an HVAC component, interface or flow. A property carries its value and unit through fpo:hasValue and fpo:hasUnit."@en ;
+    rdfs:isDefinedBy <https://w3id.org/fpo> .
+
+[] a owl:AllDisjointProperties ;
+    owl:members [ ] .

@@ -1,0 +1,64 @@
+@prefix fpo:  <https://w3id.org/fpo#> .
+@prefix fso:  <https://w3id.org/fso#> .
+@prefix bot:  <https://w3id.org/bot#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/building#> .
+
+# A supply fan feeds air through a rectangular duct segment into an office.
+# FSO says what the components are and how they connect; FPO says how big they are.
+
+ex:office-1.01 a bot:Space .
+
+ex:supply-fan-01 a fso:FlowMovingDevice ;
+    fso:feedsFluidTo ex:duct-segment-01 ;
+    fpo:hasDesignAirFlowRate ex:supply-fan-01-design-flow .
+
+ex:supply-fan-01-design-flow a fpo:DesignAirFlowRate ;
+    fpo:hasValue "0.25"^^xsd:decimal ;
+    fpo:hasUnit "m3/s" .
+
+ex:duct-segment-01 a fso:Segment ;
+    fso:feedsFluidTo ex:supply-terminal-01 ;
+    fpo:hasLength ex:duct-segment-01-length ;
+    fpo:hasWidth ex:duct-segment-01-width ;
+    fpo:hasHeight ex:duct-segment-01-height ;
+    fpo:hasRoughness ex:duct-segment-01-roughness ;
+    fpo:hasFlowRate ex:duct-segment-01-flow ;
+    fpo:hasPressureDrop ex:duct-segment-01-dp .
+
+ex:duct-segment-01-length a fpo:Length ;
+    fpo:hasValue "6.5"^^xsd:decimal ;
+    fpo:hasUnit "m" .
+
+ex:duct-segment-01-width a fpo:Width ;
+    fpo:hasValue "400"^^xsd:decimal ;
+    fpo:hasUnit "mm" .
+
+ex:duct-segment-01-height a fpo:Height ;
+    fpo:hasValue "250"^^xsd:decimal ;
+    fpo:hasUnit "mm" .
+
+ex:duct-segment-01-roughness a fpo:Roughness ;
+    fpo:hasValue "0.15"^^xsd:decimal ;
+    fpo:hasUnit "mm" .
+
+ex:duct-segment-01-flow a fpo:FlowRate ;
+    fpo:hasValue "0.25"^^xsd:decimal ;
+    fpo:hasUnit "m3/s" .
+
+ex:duct-segment-01-dp a fpo:PressureDrop ;
+    fpo:hasValue "1.2"^^xsd:decimal ;
+    fpo:hasUnit "Pa/m" .
+
+ex:supply-terminal-01 a fso:Terminal ;
+    fso:feedsFluidTo ex:office-1.01 ;
+    fpo:hasAirTerminalType ex:supply-terminal-01-type ;
+    fpo:hasDesignRoomTemperature ex:supply-terminal-01-room-temp .
+
+ex:supply-terminal-01-type a fpo:AirTerminalType ;
+    fpo:hasValue "inlet" .
+
+ex:supply-terminal-01-room-temp a fpo:DesignRoomTemperature ;
+    fpo:hasValue "26"^^xsd:decimal ;
+    fpo:hasUnit "°C" ;
+    fpo:hasDesignCondition "summer" .

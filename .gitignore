@@ -1,0 +1,13 @@
+# Built by scripts/build.py and published by GitHub Actions; not committed
+docs/
+
+# Working material that must never be published (HTR data, paper PDF, notes)
+Sources/
+*.pdf
+FPO publication plan.md
+
+__pycache__/
+.venv/
+
+# Local working notes
+FPO terms and HTR candidates.md

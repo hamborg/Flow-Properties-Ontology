@@ -1,0 +1,38 @@
+# w3id.org/fpo -> Flow Properties Ontology
+# Draft for a pull request to https://github.com/perma-id/w3id.org (file: ids/fpo/.htaccess).
+# If the repository moves, replace hamborg.github.io/Flow-Properties-Ontology with the new GitHub Pages address.
+# Maintainer: hamborg on GitHub
+
+Options -MultiViews
+RewriteEngine on
+
+AddType text/turtle .ttl
+AddType application/rdf+xml .rdf
+AddType application/ld+json .jsonld
+AddType application/n-triples .nt
+
+# ---- Explicit files: w3id.org/fpo/fpo.ttl, w3id.org/fpo/0.2.0/fpo.ttl, w3id.org/fpo/examples/...
+RewriteRule ^((?:[0-9]+\.[0-9]+\.[0-9]+/)?fpo\.(?:ttl|rdf|jsonld|nt))$ https://hamborg.github.io/Flow-Properties-Ontology/$1 [R=303,L]
+RewriteRule ^(examples/.+)$ https://hamborg.github.io/Flow-Properties-Ontology/$1 [R=303,L]
+
+# ---- Content negotiation for w3id.org/fpo and w3id.org/fpo/<version>
+# V holds "<version>/" for a versioned request and is empty for the current version
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ - [E=V:$1/]
+# Browsers get the documentation page
+RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+/?)?$ https://hamborg.github.io/Flow-Properties-Ontology/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^(?:[0-9]+\.[0-9]+\.[0-9]+/?)?$ https://hamborg.github.io/Flow-Properties-Ontology/%{ENV:V}fpo.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^(?:[0-9]+\.[0-9]+\.[0-9]+/?)?$ https://hamborg.github.io/Flow-Properties-Ontology/%{ENV:V}fpo.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^(?:[0-9]+\.[0-9]+\.[0-9]+/?)?$ https://hamborg.github.io/Flow-Properties-Ontology/%{ENV:V}fpo.nt [R=303,L]
+
+# Everything else (text/turtle, */*, no Accept header) gets Turtle
+RewriteRule ^(?:[0-9]+\.[0-9]+\.[0-9]+/?)?$ https://hamborg.github.io/Flow-Properties-Ontology/%{ENV:V}fpo.ttl [R=303,L]
