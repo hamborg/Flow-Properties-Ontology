@@ -1,26 +1,22 @@
-## Flow Properties Ontology (FPO)
+# Flow Properties Ontology (FPO)
 
-Draft for `ids/fpo/README.md` in a pull request to https://github.com/perma-id/w3id.org.
-
-Ontology for capacity- and size-related properties of HVAC components, an extension of the
-Flow Systems Ontology (https://w3id.org/fso).
+Permanent identifiers for the Flow Properties Ontology: capacity- and size-related properties of HVAC
+components, an extension of the Flow Systems Ontology (https://w3id.org/fso).
 
 * Documentation: https://hamborg.github.io/Flow-Properties-Ontology/
-* Turtle: https://hamborg.github.io/Flow-Properties-Ontology/fpo.ttl
 * Source: https://github.com/hamborg/Flow-Properties-Ontology
 * Paper: https://doi.org/10.3233/SW-243595
 
-### Redirects
+## Redirects
 
 | Request | Goes to |
 |---|---|
-| `https://w3id.org/fpo` (browser) | documentation page |
-| `https://w3id.org/fpo` (`text/turtle`, `*/*` or no Accept header) | `fpo.ttl` |
-| `https://w3id.org/fpo` (`application/ld+json`, `application/rdf+xml`, `application/n-triples`) | `fpo.jsonld`, `fpo.rdf`, `fpo.nt` |
-| `https://w3id.org/fpo/0.2.0` | the same, for that version |
-| `https://w3id.org/fpo/fpo.ttl`, `.../0.2.0/fpo.ttl` | that file |
+| `https://w3id.org/fpo` with `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` or `application/n-triples` | `fpo.ttl`, `fpo.jsonld`, `fpo.rdf` or `fpo.nt` |
+| `https://w3id.org/fpo` with anything else (browsers, `*/*`, no `Accept`) | the documentation |
+| `https://w3id.org/fpo/<version>`, e.g. `/fpo/0.2.0` | the same, for that release |
+| `https://w3id.org/fpo/fpo.ttl`, `/fpo/0.2.0/fpo.ttl`, `/fpo/examples/…` | that file |
 
-### Contacts
+## Contacts
 
+* Lasse SURNAME (GitHub: hamborg)
 * Ali Kücükavci (GitHub: alikucukavci)
-* Lasse (GitHub: hamborg)
