@@ -3,7 +3,12 @@
 All notable changes to the Flow Properties Ontology are listed here.
 Versions follow [semantic versioning](https://semver.org/); before 1.0.0, any release may change existing terms.
 
-## [0.2.0] – unreleased (first public release)
+## [Unreleased]
+
+### Changed
+- Metadata only: contributors now match the Zenodo record (Mikki Seidenschnur and Lasse Hamborg as editors, Mads Holten Rasmussen as supervisor); Pieter Pauwels stays in the paper citation. Added the Zenodo DOI (`dcterms:identifier`, README, CITATION.cff) and `.zenodo.json`, so later releases keep the authors, roles, affiliations and ORCIDs.
+
+## [0.2.0] – 2026-12-01 (first public release, [doi:10.5281/zenodo.24712656](https://doi.org/10.5281/zenodo.24712656))
 
 The first published version. It corrects errors in the version described in the paper
 (0.1.0). The changes below can break data written against 0.1.0.

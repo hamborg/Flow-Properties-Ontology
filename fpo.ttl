@@ -7,15 +7,16 @@
 
 <https://w3id.org/fpo> a owl:Ontology ;
     dcterms:bibliographicCitation "Kücükavci, A., Seidenschnur, M., Pauwels, P., Rasmussen, M. H., & Hviid, C. A. (2024). Efficient management and compliance check of HVAC information in the building design phase using semantic web technologies. Semantic Web, 15(5), 1959-1989. https://doi.org/10.3233/SW-243595" ;
-    dcterms:contributor "Mikki Seidenschnur",
+    dcterms:contributor "Lasse Hamborg",
         "Mads Holten Rasmussen",
-        "Pieter Pauwels" ;
+        "Mikki Seidenschnur" ;
     dcterms:creator "Ali Kücükavci",
         "Christian Anker Hviid" ;
     dcterms:description "The Flow Properties Ontology (FPO) represents capacity- and size-related properties of HVAC components, their interfaces and the flows between them, for use in the building design phase. FPO extends the Flow Systems Ontology (FSO): FSO describes which components a system has and how they are connected, FPO describes how large they are and what they can deliver. Every property is a node of its own (an fpo:Property) that carries a value and a unit, so that properties can be annotated, versioned and checked individually."@en ;
+    dcterms:identifier "https://doi.org/10.5281/zenodo.24712655" ;
     dcterms:issued "2021-06-01"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-22"^^xsd:date ;
+    dcterms:modified "2026-12-01"^^xsd:date ;
     dcterms:title "Flow Properties Ontology"@en ;
     vann:preferredNamespacePrefix "fpo" ;
     vann:preferredNamespaceUri "https://w3id.org/fpo#" ;
@@ -32,6 +33,8 @@ dcterms:contributor a owl:AnnotationProperty .
 dcterms:creator a owl:AnnotationProperty .
 
 dcterms:description a owl:AnnotationProperty .
+
+dcterms:identifier a owl:AnnotationProperty .
 
 dcterms:issued a owl:AnnotationProperty .
 

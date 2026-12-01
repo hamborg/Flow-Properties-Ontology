@@ -1,16 +1,19 @@
 cff-version: 1.2.0
-message: "If you use the Flow Properties Ontology, please cite the paper below."
+message: "If you use the Flow Properties Ontology, please cite the paper below, and the ontology itself with its DOI."
 title: "Flow Properties Ontology (FPO)"
 version: "0.2.0"
 license: CC-BY-4.0
 url: "https://w3id.org/fpo"
+doi: "10.5281/zenodo.24712655"
+repository-code: "https://github.com/hamborg/Flow-Properties-Ontology"
 authors:
   - family-names: "Kücükavci"
     given-names: "Ali"
-  - family-names: "Rasmussen"
-    given-names: "Mads Holten"
+    affiliation: "Technical University of Denmark"
   - family-names: "Hviid"
     given-names: "Christian Anker"
+    affiliation: "Technical University of Denmark"
+    orcid: "https://orcid.org/0000-0002-8340-7222"
 preferred-citation:
   type: article
   title: "Efficient management and compliance check of HVAC information in the building design phase using semantic web technologies"

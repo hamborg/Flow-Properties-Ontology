@@ -1,5 +1,7 @@
 # Flow Properties Ontology (FPO)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24712655.svg)](https://doi.org/10.5281/zenodo.24712655)
+
 **Namespace:** `https://w3id.org/fpo#` · **Prefix:** `fpo` · **Version:** 0.2.0 (draft) · **Licence:** [CC BY 4.0](LICENSE)
 
 The Flow Properties Ontology describes the capacity- and size-related properties of HVAC components, such as
@@ -51,10 +53,14 @@ GitHub Pages. One-time setup: Settings → Pages → Source: **GitHub Actions**.
 
 ## Citation
 
+The ontology: Kücükavci, A., & Hviid, C. A. *Flow Properties Ontology (FPO)*. Zenodo. https://doi.org/10.5281/zenodo.24712655
+(this DOI always points to the latest version; each release also has its own DOI, e.g. 0.2.0: https://doi.org/10.5281/zenodo.24712656)
+
+The paper that introduced it:
 Kücükavci, A., Seidenschnur, M., Pauwels, P., Rasmussen, M. H., & Hviid, C. A. (2024). Efficient management and
 compliance check of HVAC information in the building design phase using semantic web technologies.
 *Semantic Web*, 15(5), 1959–1989. https://doi.org/10.3233/SW-243595
 
 ## Authors
 
-Ali Kücükavci, Mads Holten Rasmussen, Christian Anker Hviid (creators); Mikki Seidenschnur, Pieter Pauwels (contributors).
+Ali Kücükavci and Christian Anker Hviid (creators); Mikki Seidenschnur and Lasse Hamborg (editors); Mads Holten Rasmussen (supervisor). All at the Technical University of Denmark.

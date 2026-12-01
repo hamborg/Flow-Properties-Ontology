@@ -1,0 +1,20 @@
+{
+  "title": "Flow Properties Ontology (FPO)",
+  "upload_type": "software",
+  "description": "The Flow Properties Ontology (FPO) represents capacity- and size-related properties of HVAC components, their interfaces and the flows between them, for the building design phase. It extends the Flow Systems Ontology (https://w3id.org/fso). Introduced in Kücükavci et al. (2024), Semantic Web 15(5), https://doi.org/10.3233/SW-243595. Documentation: https://w3id.org/fpo",
+  "license": "cc-by-4.0",
+  "keywords": ["ontology", "HVAC", "linked data", "OWL", "building services", "Flow Systems Ontology"],
+  "creators": [
+    {"name": "Kücükavci, Ali", "affiliation": "Technical University of Denmark"},
+    {"name": "Hviid, Christian Anker", "affiliation": "Technical University of Denmark", "orcid": "0000-0002-8340-7222"}
+  ],
+  "contributors": [
+    {"name": "Seidenschnur, Mikki", "affiliation": "Technical University of Denmark; Ramboll (Denmark)", "orcid": "0000-0002-3881-9586", "type": "Editor"},
+    {"name": "Hamborg, Lasse", "affiliation": "Technical University of Denmark", "orcid": "0009-0002-4128-6378", "type": "Editor"},
+    {"name": "Rasmussen, Mads Holten", "affiliation": "Technical University of Denmark", "orcid": "0000-0002-6519-7057", "type": "Supervisor"}
+  ],
+  "related_identifiers": [
+    {"identifier": "10.3233/SW-243595", "relation": "isDocumentedBy", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "https://w3id.org/fpo", "relation": "isIdenticalTo", "scheme": "url"}
+  ]
+}
