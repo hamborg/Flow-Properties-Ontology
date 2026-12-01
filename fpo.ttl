@@ -9,7 +9,8 @@
     dcterms:bibliographicCitation "Kücükavci, A., Seidenschnur, M., Pauwels, P., Rasmussen, M. H., & Hviid, C. A. (2024). Efficient management and compliance check of HVAC information in the building design phase using semantic web technologies. Semantic Web, 15(5), 1959-1989. https://doi.org/10.3233/SW-243595" ;
     dcterms:contributor "Lasse Hamborg",
         "Mads Holten Rasmussen",
-        "Mikki Seidenschnur" ;
+        "Mikki Seidenschnur",
+        "Pieter Pauwels" ;
     dcterms:creator "Ali Kücükavci",
         "Christian Anker Hviid" ;
     dcterms:description "The Flow Properties Ontology (FPO) represents capacity- and size-related properties of HVAC components, their interfaces and the flows between them, for use in the building design phase. FPO extends the Flow Systems Ontology (FSO): FSO describes which components a system has and how they are connected, FPO describes how large they are and what they can deliver. Every property is a node of its own (an fpo:Property) that carries a value and a unit, so that properties can be annotated, versioned and checked individually."@en ;

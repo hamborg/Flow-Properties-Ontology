@@ -63,4 +63,4 @@ compliance check of HVAC information in the building design phase using semantic
 
 ## Authors
 
-Ali Kücükavci and Christian Anker Hviid (creators); Mikki Seidenschnur and Lasse Hamborg (editors); Mads Holten Rasmussen (supervisor). All at the Technical University of Denmark.
+Ali Kücükavci and Christian Anker Hviid (creators); Mikki Seidenschnur and Lasse Hamborg (editors); Pieter Pauwels (researcher, Eindhoven University of Technology); Mads Holten Rasmussen (supervisor). All others at the Technical University of Denmark.

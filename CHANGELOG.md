@@ -6,7 +6,7 @@ Versions follow [semantic versioning](https://semver.org/); before 1.0.0, any re
 ## [Unreleased]
 
 ### Changed
-- Metadata only: contributors now match the Zenodo record (Mikki Seidenschnur and Lasse Hamborg as editors, Mads Holten Rasmussen as supervisor); Pieter Pauwels stays in the paper citation. Added the Zenodo DOI (`dcterms:identifier`, README, CITATION.cff) and `.zenodo.json`, so later releases keep the authors, roles, affiliations and ORCIDs.
+- Metadata only: contributors now match the Zenodo record (Mikki Seidenschnur and Lasse Hamborg as editors, Mads Holten Rasmussen as supervisor, Pieter Pauwels as researcher). Added the Zenodo DOI (`dcterms:identifier`, README, CITATION.cff) and `.zenodo.json`, so later releases keep the authors, roles, affiliations and ORCIDs.
 
 ## [0.2.0] – 2026-12-01 (first public release, [doi:10.5281/zenodo.24712656](https://doi.org/10.5281/zenodo.24712656))
 
